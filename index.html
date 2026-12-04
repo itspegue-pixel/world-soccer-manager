@@ -1617,6 +1617,23 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .sbx-cc .kmid{display:flex;align-items:center;gap:14px;height:36px;padding:0 14px;background:linear-gradient(90deg,#29d3c9,#4fe0d8);color:#05323a;font-size:20px;border-radius:3px}.sbx-cc .kmid .sbclk{color:#fff;background:#05323a;padding:4px 8px;border-radius:3px}
 .sbx-cc .ksc{display:flex;align-items:center;gap:8px;padding:0 8px;font-size:24px}.sbx-cc .kem{width:16px;height:16px;border-radius:3px;background:#05323a;transform:rotate(45deg)}
 @media(max-width:700px){.sb{transform:scale(.82);transform-origin:top center}}
+
+/* ---- mod packs ---- */
+.mpc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line2);margin-top:10px}.mpc.on{border-color:var(--acc2);box-shadow:0 0 0 1px var(--acc2) inset}
+.mpic{width:56px;height:56px;border-radius:14px;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--acc),var(--acc2));font:800 26px var(--disp);color:#fff}.mpic img{width:100%;height:100%;object-fit:cover}.mpic.def{background:#000}
+.mpbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.mprow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.mpchip{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line2);font-size:13px}
+.mpw{padding-top:18px;padding-bottom:60px}.mphead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.mphead h1{margin:2px 0;font-size:28px}
+.mpbody{margin-top:14px}.mpsel{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.mpsel select,.mpf input,.mpf select,.mpf textarea,.mpq,.mpcomp input{background:rgba(0,0,0,.3);border:1px solid var(--line2);border-radius:9px;color:inherit;padding:8px 10px;font:inherit;font-size:14px}
+.mpgrid{display:grid;grid-template-columns:minmax(260px,1fr) 1.3fr;gap:14px;align-items:start}.mplist{display:flex;flex-direction:column;gap:5px;max-height:70vh;overflow:auto;padding-right:4px}
+.mpi{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:inherit;text-align:left;cursor:pointer;font:inherit}.mpi.on{border-color:var(--acc2);background:rgba(34,201,232,.08)}.mpi small{display:block}
+.mpface{width:38px;height:38px;border-radius:50%;overflow:hidden;flex:none;display:inline-block}.mpface svg{width:100%;height:100%}.mpface.big{width:72px;height:72px}
+.mpform{padding:16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line2);display:flex;flex-direction:column;gap:10px}.mpform.wide{max-width:720px}
+.mpf{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}.mpf input[type=color]{height:40px;padding:3px}.mpf input[type=range]{padding:0}
+.mpq{width:100%;margin-bottom:10px}.mpcomps{display:flex;flex-direction:column;gap:6px}.mpcomp{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}.mpcomp input{width:100%}
+.mplogo{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(255,255,255,.06)}.mplogo img{width:30px;height:30px;object-fit:contain}
+@media(max-width:860px){.mpgrid{grid-template-columns:1fr}.mpc{flex-wrap:wrap}}
+.cfm{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}.cfmb{background:#141a24;border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:20px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5)}.cfmb p{margin:0 0 16px;font-size:15px;line-height:1.4;color:#fff}.cfmr{display:flex;gap:10px;justify-content:flex-end}
 </style>
 <div id="splash" aria-hidden="true"><div class="spin"><i class="splogo"></i><b class="spbar"></b><small>v1.0.0.0</small></div></div>
 <div id="app"></div>
@@ -4016,7 +4033,7 @@ function crestSpec(t){const h=hash(t.name||t.id);let s=t.cr?Object.assign({},t.c
  if(!s)s={sh:'S',f:'p',e:'',m:t.short,top:'',c3:'',auto:1};
  if(s.sh==='S'&&s.f==='p'&&!s.e&&(s.auto||!t.cr||true)){s.sh=CSH_AUTO[h%CSH_AUTO.length];s.f=kf!=='p'?kf:['p','p','t','b','p','d','q'][(h>>4)%7];if(!s.top&&(h>>7)%9===0)s.top='s1'}
  if(!s.m&&!s.e)s.m=t.short;return s}
-function crestSvg(t,size=40){
+function crestSvgDraw(t,size=40){
  if(!t)return'';const s=crestSpec(t);const id='c'+t.id.replace(/[^a-z0-9]/gi,'')+Math.random().toString(36).slice(2,6);
  const c1=t.c1,c2=t.c2,lt=isLight(c1);const sh=CSH[s.sh]||CSH.S;let f='';
  switch(s.f){case'v':f=[1,3,5].map(i=>`<rect x="${5+i*8.4}" y="0" width="8.4" height="70" fill="${c2}"/>`).join('');break;
@@ -4101,7 +4118,7 @@ function lookChange(p){if(!p.k)return;const f=faceOf(p);const pers=p.per;const v
  if(chance(vol*.9)){nf.bd=f.bd==='x'?pick(['t','','x']):f.bd==='t'?pick(['x','','t']):f.bd==='g'?pick(['g','t','']):pick(['t','','',f.tone>=4?'g':'t']);ch=1}
  if(p.age>=31&&f.hs!=='b'&&chance(.04)){nf.hs=pick(['z','b']);ch=1}
  if(ch&&(nf.hs!==f.hs||nf.bd!==f.bd)){p._f=nf;return true}return false}
-function faceSvg(p,col='#1c2c4a',nobg,xp){const f=typeof p==='string'?faceOf({n:p,nat:'ESP',age:25}):faceOf(p);
+function faceSvgDraw(p,col='#1c2c4a',nobg,xp){const f=typeof p==='string'?faceOf({n:p,nat:'ESP',age:25}):faceOf(p);
  const sk=SKIN[f.tone],sh=SKIN_SH[f.tone],h=f.gr?'#8d8d8d':(HAIRC[f.hc]||HAIRC.d);const hl=f.hc==='y'?'#f0d290':f.hc==='r'?'#c97a45':'#ffffff';
  const fw=f.fw,jw=f.jw,cx=50,top=15;const uid='f'+(hash(String(p.n||p)+f.hs+f.bd)%1e6);
  const head=`M${cx} ${top-.5} C${cx+fw+2.5} ${top-.5} ${cx+fw+.5} ${top+15} ${cx+fw} ${top+25} C${cx+fw-.2} ${top+33} ${cx+fw-1.6} ${top+39} ${cx+jw+1.5} ${top+(f.jy||45.5)} C${cx+jw-2} ${top+50+(f.cl||1)*.6} ${cx+(f.hsh==='square'?7:4.5)} ${top+52.5+(f.cl||1)} ${cx} ${top+52.8+(f.cl||1)} C${cx-(f.hsh==='square'?7:4.5)} ${top+52.5+(f.cl||1)} ${cx-jw+2} ${top+50+(f.cl||1)*.6} ${cx-jw-1.5} ${top+(f.jy||45.5)} C${cx-fw+1.6} ${top+39} ${cx-fw+.2} ${top+33} ${cx-fw} ${top+25} C${cx-fw-.5} ${top+15} ${cx-fw-2.5} ${top-.5} ${cx} ${top-.5}Z`;
@@ -4242,7 +4259,7 @@ function vCupsTab(){return `<div class="vin">${vCups()}</div>`}
 function render(){
  const app=$('#app');
  document.documentElement.style.setProperty('--club',C&&C.clubId?clubAccent(T(C.clubId)):'#f2c14e');
- const v={home:vHome,create:vCreate,start:vStart,game:vGame,match:vMatch,post:vPost,gala:vGala,online:vOnline,mode:vMode,coachpick:vCoachPick}[UI.view];const key=UI.view+'/'+(UI.view==='game'?UI.tab:'');app.innerHTML=v?v():'';
+ const v={home:vHome,create:vCreate,start:vStart,game:vGame,match:vMatch,post:vPost,gala:vGala,online:vOnline,mode:vMode,coachpick:vCoachPick,modpick:vModPick,modedit:vModEdit}[UI.view];const key=UI.view+'/'+(UI.view==='game'?UI.tab:'');app.innerHTML=v?v():'';
  if(render.key!==key){render.key=key;const mn=app.querySelector('.main');const tg=mn?[...mn.children].filter(x=>!x.classList.contains('topbar')):[app.firstElementChild];tg.forEach(x=>x&&x.classList.add('vin'))}
  if(UI.view!=='match')crowd(false);
  $('#modal').innerHTML=vModal();
@@ -4258,7 +4275,7 @@ function vHome(){
   <div class="eyebrow">WSM v1.0.0.0 · TEMPORADA ${new Date().getFullYear()}/${(new Date().getFullYear()+1)%100}</div>
   <h1 class="hlogo" aria-label="World Soccer Manager"><i></i></h1>
   <p>${COUNTRIES.length} países, hasta 4 divisiones reales por país, selecciones, un vestuario con personalidad propia y un mercado que respeta lealtades y rivalidades. Empezá en una escuela de entrenadores y llegá a la cima.</p>
-  <div class="row"><button class="btn gold lg cta" data-a="newCareer">Nueva carrera <span class="kbd">→</span></button>${list.length?`<button class="btn lg glass" data-a="load" data-id="${list[0].id}">${ic('play')} Continuar · ${esc(list[0].dt.surname)}</button>`:''}${sndBtn()}</div>
+  <div class="mpchip">Mod Pack: <b>${esc(MODS.active?MODS.active.name:'Predeterminado')}</b> <button class="btn sm ghost" data-a="newCareer">Cambiar</button></div><div class="row"><button class="btn gold lg cta" data-a="newCareer">Nueva carrera <span class="kbd">→</span></button><button class="btn lg glass" data-a="mpCreate">Crear tu Mod Pack</button><button class="btn lg glass" data-a="online">Modo DT Online</button>${list.length?`<button class="btn lg glass" data-a="load" data-id="${list[0].id}">${ic('play')} Continuar · ${esc(list[0].dt.surname)}</button>`:''}${sndBtn()}</div>
   <div class="hero-stats"><div><b>${COUNTRIES.length}</b><span>países</span></div><div><b>${WD.list.length.toLocaleString('es')}</b><span>clubes</span></div><div><b>${NATIONS.length}</b><span>selecciones</span></div><div><b>${(menuGen().length+matchGen().length+MENU_EVENTS.length+MATCH_EVENTS.length).toLocaleString('es')}</b><span>imprevistos</span></div></div>
  </div></section>
  <div class="sec-h"><h2>Carreras guardadas</h2><span class="muted">Se guardan solas en este navegador</span></div>
@@ -5767,6 +5784,7 @@ function createCareer(){
   divs:Object.fromEntries(Object.entries(WD.countries).map(([k,v])=>[k,v.divs.map(d=>d.slice())])),
   P:{},sq:{},tm:{},tables:{},inbox:[],chat:{},chatPend:{},unread:{},press:[],social:[],news:[],champs:[],freeCoaches:FREE_COACHES.slice(),h2h:{},record:{w:0,d:0,l:0},results:{},
   money:0,board:60,fans:55,media:50,tactics:[],active:0,youth:[],office:0,bonus:{},train:null,preConf:false,postedW:-1,lastRes:null,lv:LIGAS_VER,trophies:[],history:[],offers:[],seasonDone:false,fired:false,evSeen:[],pendingEv:null,trend:null,acTeams:[]};
+ C.mod=MODS.active?{id:MODS.active.id,name:MODS.active.name}:null;
  if(w.classic){C.mode='classic';C.dt.lic=3;C.dt.rep=Math.max(C.dt.rep,90);if(!w.realCoach)ATTRS.forEach(([k])=>C.dt.attrs[k]=clamp(C.dt.attrs[k]+8,35,92))}else C.mode='auth';
  clearFx();resetTables();initStars();initFreeAgents();C.faInit=1;
  UI.startMode=w.classic?'club':'academy';UI.startConf=null;UI.startCtry=null;UI.startClub=null;UI.startDiv=0;
@@ -6863,13 +6881,13 @@ async function olStartHost(code,room){OL.err='';OL.status='Abriendo la sala…';
   peer.on('error',e=>{if(e&&e.type==='unavailable-id'&&left>0&&!room){try{peer.destroy()}catch(x){}tryOpen(olCode(),left-1);return}if(e&&e.type==='unavailable-id'){OL.err='Esa sala ya está abierta en otro navegador o pestaña.';OL.status='';olRender();return}if(OL.role!=='host'){OL.status='';OL.err='No se pudo abrir la sala ('+(e&&e.type||'error')+'). Probá de nuevo en unos segundos.';olRender()}});
   peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}})};
  tryOpen(code,4)}
-async function olJoin(code){OL.err='';OL.status='Conectando con la sala '+code+'…';olRender();try{await olLoadPeer()}catch(e){OL.status='';OL.err='No se pudo cargar la conexión online.';olRender();return}
+async function olJoin(code,again){if(!again)OL.rt=0;OL.err='';OL.status=again?OL.status:'Conectando con la sala '+code+'…';olRender();try{await olLoadPeer()}catch(e){OL.status='';OL.err='No se pudo cargar la conexión online.';olRender();return}
  const peer=olNewPeer();OL.peer=peer;let ok=false;
  peer.on('open',()=>{const conn=peer.connect(OL_PREF+code,{reliable:true});OL.conn=conn;
-  conn.on('open',()=>{ok=true;OL.role='guest';conn.send({t:'join',pid:OL.me.pid,name:OL.me.name,coach:OL.me.coach})});
+  conn.on('open',()=>{ok=true;OL.role='guest';OL.rt=0;conn.send({t:'join',pid:OL.me.pid,name:OL.me.name,coach:OL.me.coach})});
   conn.on('data',m=>{if(!m)return;if(m.t==='you'){OL.me.pid=m.pid;return}if(m.t==='room'){OL.room=m.room;OL.scr='room';OL.status='';olRender()}else if(m.t==='kicked'){OL.err='El anfitrión te sacó de la sala.';olLeave(true)}});
-  conn.on('close',()=>{if(OL.role==='guest'){OL.err='Se cortó la conexión con el anfitrión. Si la sala sigue abierta, volvé a entrar con el mismo código: recuperás tu club.';OL.status='';olRender()}});
-  setTimeout(()=>{if(!ok&&OL.peer===peer){OL.status='';OL.err='No se encontró la sala '+code+'. Revisá el código y que el anfitrión tenga la sala abierta.';olRender()}},12000)});
+  conn.on('close',()=>{if(OL.role==='guest'&&OL.peer===peer){OL.rt=(OL.rt||0)+1;if(OL.rt<=10){OL.err='';OL.status='Se cortó la conexión. Reconectando… (intento '+OL.rt+')';olRender();try{peer.destroy()}catch(e){}setTimeout(()=>{if(OL.role==='guest')olJoin(code,true)},3000)}else{OL.err='Se cortó la conexión con el anfitrión. Si la sala sigue abierta, volvé a entrar con el mismo código: recuperás tu club.';OL.status='';olRender()}}});
+  setTimeout(()=>{if(!ok&&OL.peer===peer){if(again&&(OL.rt||0)<10){OL.rt=(OL.rt||0)+1;try{peer.destroy()}catch(e){}olJoin(code,true);return}OL.status='';OL.err='No se encontró la sala '+code+'. Revisá el código y que el anfitrión tenga la sala abierta.';olRender()}},20000)});
  peer.on('error',e=>{if(ok)return;OL.status='';OL.err=e&&e.type==='peer-unavailable'?'No existe una sala abierta con el código '+code+'.':'No se pudo conectar ('+(e&&e.type||'error')+').';olRender()})}
 function olLeave(keepErr){try{if(OL.role==='guest'&&OL.conn)OL.conn.close()}catch(e){}try{OL.peer&&OL.peer.destroy()}catch(e){}const err=keepErr?OL.err:'';OL={...OL,scr:'menu',conns:{},peer:null,conn:null,room:null,role:null,status:'',err};olRender()}
 function olRender(){if(UI.view!=='online')return;const ae=document.activeElement;const kid=ae&&ae.id&&/^ol/.test(ae.id)&&ae.tagName==='INPUT'?ae.id:null;const pos=kid?ae.selectionStart:0;render();if(kid){const el=$('#'+kid);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}const cb=$('#olcb');if(cb)cb.scrollTop=cb.scrollHeight}
@@ -6975,10 +6993,10 @@ function olSetXI(i,pid){const R=OL.room;const myT=R.humans[OL.me.pid].team;const
 function olLoadFile(f){const rd=new FileReader();rd.onload=()=>{try{const r=JSON.parse(rd.result);if(!r||r.v!==OL_V||!r.code||!r.teams||!r.P)throw 0;const all=olRooms();all[r.code]=r;localStorage.setItem(OL_KEY,JSON.stringify(all));toast('Partida '+r.code+' cargada');render()}catch(e){toast('Ese archivo no es una partida online válida')}};rd.readAsText(f)}
 const OL_ACTIONS={
  online(){UI.view='online';OL.err='';OL.status='';window.scrollTo(0,0)},
- olExit(){if(OL.room&&OL.role==='host'&&!confirm('Si salís, la sala se cierra para tus amigos (queda guardada para reabrirla). ¿Salir?'))return'norender';olLeave();UI.view='home'},
+ olExit(){if(OL.room&&OL.role==='host'&&!askOK('Si salís, la sala se cierra para tus amigos (queda guardada para reabrirla). ¿Salir?'))return'norender';olLeave();UI.view='home'},
  olCreate(){if(!olReadMe())return;const c=$('#olctry').value,d=+$('#oldiv').value;const nm=(($('#olrname')||{}).value||'').trim().slice(0,40);const code=olCode();OL.room=olNewRoom(c,d,code);OL.room.name=nm||WD.countries[c].dn[d]+' entre amigos';OL.tab='clubes';olStartHost(code,null);return'norender'},
  olResume(d){if(!olReadMe())return;const r=olRooms()[d.id];if(!r)return;Object.values(r.humans).forEach(h=>{h.on=false;h.vote=null});OL.room=r;OL.tab='resumen';olStartHost(r.code,r);return'norender'},
- olDel(d){if(!confirm('¿Borrar esta partida online? No se puede deshacer.'))return'norender';const R=olRooms();delete R[d.id];try{localStorage.setItem(OL_KEY,JSON.stringify(R))}catch(e){}},
+ olDel(d){if(!askOK('¿Borrar esta partida online? No se puede deshacer.'))return'norender';const R=olRooms();delete R[d.id];try{localStorage.setItem(OL_KEY,JSON.stringify(R))}catch(e){}},
  olDown(d){const r=d.id?olRooms()[d.id]:OL.room;if(!r)return'norender';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r)],{type:'application/json'}));a.download='WSM '+String(r.name||r.code).replace(/[^\p{L}\p{N} _-]/gu,'').trim()+' T'+r.season+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return'norender'},
  olJoinGo(){if(!olReadMe())return;const code=(($('#olcode')||{}).value||'').trim().toUpperCase();if(code.length!==5){OL.err='El código tiene 5 caracteres.';return}OL.tab='resumen';olJoin(code);return'norender'},
  olRename(){const R=OL.room;if(!R||OL.role!=='host')return'norender';const v=prompt('Nombre de la liga',R.name||'');if(v&&v.trim()){olSend({t:'rename',name:v.trim().slice(0,40)})}return'norender'},
@@ -6991,7 +7009,7 @@ const OL_ACTIONS={
  olInt(d){olSend({t:'tacset',int:d.k});return'norender'},
  olAuto(){olSend({t:'tacset',xi:null});return'norender'},
  olList(d){olSend({t:'list',p:d.id});return'norender'},
- olRel(d){const p=OL.room.P[d.id];if(p&&confirm(`¿Rescindir a ${p.n}? Pagás ${fmtM(p.wage*.5)} y queda libre.`))olSend({t:'release',p:d.id});return'norender'},
+ olRel(d){const p=OL.room.P[d.id];if(p&&askOK(`¿Rescindir a ${p.n}? Pagás ${fmtM(p.wage*.5)} y queda libre.`))olSend({t:'release',p:d.id});return'norender'},
  olOfferP(d){OL.offerP=d.id},olOfferX(){OL.offerP=null},
  olOffer(d){const fee=+(($('#olfee')||{}).value||0);olSend({t:'offer',p:d.id,fee});OL.offerP=null;return'norender'},
  olResp(d){olSend({t:'resp',id:d.id,acc:d.k==='1'});return'norender'},
@@ -6999,7 +7017,7 @@ const OL_ACTIONS={
  olChat(){const el=$('#olchat');const v=el&&el.value.trim();if(!v)return'norender';OL.draft='';olSend({t:'chat',text:v});if(OL.role!=='host'){el.value=''}return'norender'},
  olStart(){olSend({t:'start'});OL.tab='resumen';return'norender'},
  olNewSeason(){olSend({t:'newSeason'});return'norender'},
- olKick(d){if(confirm('¿Sacar a este DT de la sala? Su club pasa a la IA.'))olSend({t:'kick',pid:d.id});return'norender'},
+ olKick(d){if(askOK('¿Sacar a este DT de la sala? Su club pasa a la IA.'))olSend({t:'kick',pid:d.id});return'norender'},
  olSkip(){OL.liveT0=1}};
 
 function autoPlayMine(){const nm=nextMatch();if(!nm)return null;const me=C.clubId;startMatch(false);if(UI.view==='match'&&M){let g=0;while(M.phase!=='ft'&&g++<700){if(M.phase==='ht')htContinue(null);else if(M.phase==='dec')decide(autoDecision());else tick()}try{clearTimeout(_mt)}catch(e){}A.mfinish()}
@@ -7008,7 +7026,7 @@ function autoPlayMine(){const nm=nextMatch();if(!nm)return null;const me=C.clubI
 
 /* ================= MODOS DE CARRERA: Auténtico / Clásico ================= */
 function vMode(){const c=UI.cmode;
- return `<div class="home wrap modew"><div class="banner photo tall" style="--img:var(--img-tunnel)"><div class="grow"><div class="eyebrow">NUEVA CARRERA</div><h1 class="ttl">Elegí cómo querés jugar</h1><p class="muted">Podés construir tu carrera desde abajo o arrancar directo en la élite.</p></div><button class="btn ghost" data-a="home">Volver</button></div>
+ return `<div class="home wrap modew"><div class="banner photo tall" style="--img:var(--img-tunnel)"><div class="grow"><div class="eyebrow">NUEVA CARRERA</div><h1 class="ttl">Elegí cómo querés jugar</h1><p class="muted">Podés construir tu carrera desde abajo o arrancar directo en la élite.</p></div><button class="btn ghost" data-a="newCareer">Volver</button></div>
  <div class="modes">
   <button class="mcard auth ${c==='auth'?'on':''}" data-a="cmode" data-v="auth"><span class="mic">🧗</span><span class="eyebrow">MODO</span><b class="disp">Manager Auténtico</b><p>Empezás desde abajo: creás a tu DT, elegís tu escuela, sacás licencias y te ganás cada club. La experiencia completa.</p><ul><li>Licencia según tu pasado y prestigio</li><li>Academia Sub-19 o clubes a tu alcance</li><li>Tu reputación abre puertas</li></ul><span class="btn gold">Empezar desde abajo →</span></button>
   <button class="mcard classic ${c==='classic'?'on':''}" data-a="cmode" data-v="classic"><span class="mic">🏆</span><span class="eyebrow">MODO</span><b class="disp">Manager Clásico</b><p>Sin escalones: licencia Pro desde el día uno y cualquier club del mundo a tu disposición.</p><ul><li>Licencia Pro y reputación de élite</li><li>Cualquier club, cualquier liga</li><li>O tomá el lugar de un DT real</li></ul><span class="btn glass">Elegir →</span></button>
@@ -7488,6 +7506,7 @@ function phBody(p,o,t,u){const f=faceOf(p);const skin=SKIN[f.tone],sh=SKIN_SH[f.
  const shorts=ot.pants?`<path d="M-76 236 L76 236 L80 312 L-80 312Z" fill="${ot.shorts}"/>`:`<path d="M-80 236 L80 236 L90 332 L10 338 L0 304 L-10 338 L-90 332Z" fill="${ot.shorts}"/><path d="M-80 236 L80 236 L80 250 L-80 250Z" fill="#000" opacity=".15"/>${o.out!=='casual'&&o.out!=='swim'?`<path d="M-80 250 L-88 330 M80 250 L88 330" stroke="${ot.c2&&cdistC(ot.shorts,ot.c2)>50?ot.c2:(isLight(ot.shorts)?'#222':'#fff')}" stroke-width="7"/>`:''}<path d="M30 250 Q40 300 30 330" stroke="#000" stroke-opacity=".12" stroke-width="3" fill="none"/>`;
  const neck=`<path d="M-20 -30 L-22 2 Q0 14 22 2 L20 -30Z" fill="${sh}"/>`;
  let head;if(back){const hc=f.gr?'#8d8d8d':(HAIRC[f.hc]||HAIRC.d);const bald=['z','x',''].includes(f.hs)&&f.hs!=='m'&&f.hs!=='l';head=`<g transform="translate(0 -96) scale(.95)"><ellipse cx="-58" cy="6" rx="12" ry="18" fill="${skin}"/><ellipse cx="58" cy="6" rx="12" ry="18" fill="${skin}"/><ellipse cx="0" cy="0" rx="58" ry="70" fill="${skin}"/>${f.hs==='z'?`<ellipse cx="0" cy="-10" rx="56" ry="60" fill="${hc}" opacity=".5"/>`:`<path d="M-58 10 Q-64 -72 0 -74 Q64 -72 58 10 Q40 30 0 32 Q-40 30 -58 10Z" fill="${hc}"/>${f.hs==='l'||f.hs==='d'?`<path d="M-56 10 Q-50 80 -30 96 L30 96 Q50 80 56 10Z" fill="${hc}"/>`:''}`}</g>`}
+ else if(modPhoto(p)){head=`<g transform="translate(0 -96)"><clipPath id="hp${u}"><ellipse cx="0" cy="0" rx="62" ry="76"/></clipPath><image href="${modPhoto(p)}" x="-76" y="-90" width="152" height="180" preserveAspectRatio="xMidYMid slice" clip-path="url(#hp${u})"/><ellipse cx="0" cy="0" rx="62" ry="76" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3"/></g>`}
  else{const fs=faceSvg(p,o.out==='kit'||!o.out?(t||ot.top):ot.top,1,o.ex);head=`<svg x="-80" y="-176" width="160" height="178" viewBox="14 4 72 80" overflow="visible">${fs.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</svg>`;if(turn)head=`<g transform="translate(${o.dir*10} 0) scale(.9 1)">${head}</g>`}
  const acc=o.acc==='glasses'&&!back?`<g transform="translate(0 -82)"><rect x="-41" y="-11" width="34" height="21" rx="9" fill="#0b0d12" opacity=".93"/><rect x="7" y="-11" width="34" height="21" rx="9" fill="#0b0d12" opacity=".93"/><path d="M-7 -3 L7 -3" stroke="#0b0d12" stroke-width="4"/><path d="M-36 -6 L-22 -8" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><path d="M12 -6 L26 -8" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></g>`:
   o.acc==='phones'?`<path d="M-44 -8 Q-60 36 -26 40 M44 -8 Q60 36 26 40" fill="none" stroke="#1b1b1b" stroke-width="9"/><rect x="-44" y="16" width="24" height="30" rx="10" fill="#1b1b1b"/><rect x="20" y="16" width="24" height="30" rx="10" fill="#1b1b1b"/>`:
@@ -7618,6 +7637,7 @@ function sbKey(){if(M.cup){const c=M.cup.c;if(c&&c.kind==='cont')return c.k;retu
 function sbAdd(){if(M.phase==='play'||M.phase==='dec'){if(M.min>=90)return M.add2;if(!M.htDone&&M.min>=45)return M.add1}return 0}
 function sbAb(id){return abbrev(T(id).name)}
 function sbColors(){const kc=matchColors();return [0,1].map(i=>{const c=kc[i][0];return{c,txt:isLight(c)?'#111':'#fff',c2:kc[i][1]}})}
+function sbLogo(){let k='';try{if(M.cup){const c=M.cup.c;k=c.kind==='cont'?c.k:'cup:'+c.ctry+':'+String(c.k).split('_')[1]}else k=myCtry()+'_'+myDiv()}catch(e){}const L=MODS.compLogo[k];return L?`<img src="${L}" alt="" style="width:22px;height:22px;object-fit:contain">`:sbBall()}
 function sbBall(){return `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 7l4 3-1.5 4.6h-5L8 10z" fill="#111"/><path d="M12 7V2.5M16 10l4.2-1.6M14.5 14.6l2.6 3.8M9.5 14.6l-2.6 3.8M8 10L3.8 8.4" stroke="#111" stroke-width="1.3"/></svg>`}
 function sbStar(){return `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="currentColor"/></svg>`}
 function sbBoard(){const k=sbKey();const h=M.sides[0].id,a=M.sides[1].id;const A=[sbAb(h),sbAb(a)];const S=M.sc;const K=sbColors();const add=sbAdd();const lg=M.goals.length?M.goals[M.goals.length-1]:null;const fresh=lg&&M.min-lg.min<2?lg.side:-1;
@@ -7627,13 +7647,13 @@ function sbBoard(){const k=sbKey();const h=M.sides[0].id,a=M.sides[1].id;const A
  switch(k){
   case 'pl':return `<div class="sbx sbx-pl"><div class="ksbrow"><b class="kt" style="--tc:${K[0].c};--tt:${K[0].txt}">${A[0]}</b><span class="ks${pop(0)}">${S[0]}</span><i class="kem"></i><span class="ks${pop(1)}">${S[1]}</span><b class="kt kr" style="--tc:${K[1].c};--tt:${K[1].txt}">${A[1]}</b></div><div class="ksbsub">${clk}</div>${add?`<div class="ksbaddrow">+${add}'</div>`:''}</div>`;
   case 'efl':return `<div class="sbx sbx-efl"><b class="kt" style="--tc:${K[0].c};--tt:${K[0].txt}">${A[0]}</b><span class="ksc"><span class="${pop(0)}">${S[0]}</span> - <span class="${pop(1)}">${S[1]}</span></span><b class="kt" style="--tc:${K[1].c};--tt:${K[1].txt}">${A[1]}</b><span class="kck">${clk}${ad}</span></div>`;
-  case 'laliga':return `<div class="sbx sbx-ll"><div class="klft"><span class="klg">${sbBall()}</span>${clk}${add?`<span class="sbadd">+${add}</span>`:''}</div><div class="krows"><div class="krw"><span class="kcr">${cr(h,22)}</span><b class="${pop(0)}">${S[0]}</b></div><div class="krw"><span class="kcr">${cr(a,22)}</span><b class="${pop(1)}">${S[1]}</b></div></div></div>`;
-  case 'laliga2':return `<div class="sbx sbx-ll2"><div class="klft"><span class="klg">${sbBall()}</span>${clk}${ad}</div><div class="krows"><div class="krw"><span>${A[0]}</span><b class="${pop(0)}">${S[0]}</b></div><div class="krw"><span>${A[1]}</span><b class="${pop(1)}">${S[1]}</b></div></div></div>`;
+  case 'laliga':return `<div class="sbx sbx-ll"><div class="klft"><span class="klg">${sbLogo()}</span>${clk}${add?`<span class="sbadd">+${add}</span>`:''}</div><div class="krows"><div class="krw"><span class="kcr">${cr(h,22)}</span><b class="${pop(0)}">${S[0]}</b></div><div class="krw"><span class="kcr">${cr(a,22)}</span><b class="${pop(1)}">${S[1]}</b></div></div></div>`;
+  case 'laliga2':return `<div class="sbx sbx-ll2"><div class="klft"><span class="klg">${sbLogo()}</span>${clk}${ad}</div><div class="krows"><div class="krw"><span>${A[0]}</span><b class="${pop(0)}">${S[0]}</b></div><div class="krw"><span>${A[1]}</span><b class="${pop(1)}">${S[1]}</b></div></div></div>`;
   case 'bun':return `<div class="sbx sbx-bun"><div class="kck">${clk}${ad}</div><div class="ktb"><b>${A[0]}</b></div><div class="ktb"><b>${A[1]}</b></div><div class="ksq${pop(0)}">${S[0]}</div><div class="ksq${pop(1)}">${S[1]}</div></div>`;
   case 'sa':return `<div class="sbx sbx-sa"><span class="kck"><span class="kic"></span>${clk}</span>${ad}<b>${A[0]}</b><span class="ksc">${S[0]}-${S[1]}</span><b>${A[1]}</b></div>`;
   case 'sb':return `<div class="sbx sbx-sb"><b>${A[0]}</b><span class="ks${pop(0)}">${S[0]}</span><span class="kic"></span><span class="ks${pop(1)}">${S[1]}</span><b>${A[1]}</b><span class="kck">${clk}${ad}</span></div>`;
-  case 'l1':return `<div class="sbx sbx-l1"><div class="klft"><span class="klg">${sbBall()}</span>${clk}${ad}</div><div class="krows"><div class="krw"><span>${A[0]}</span><b class="${pop(0)}">${S[0]}</b></div><div class="krw"><span>${A[1]}</span><b class="${pop(1)}">${S[1]}</b></div></div></div>`;
-  case 'mx':return `<div class="sbx sbx-mx"><div class="ktop">${esc(mCompLbl().toUpperCase())}</div><div class="kmid"><span class="klg">${sbBall()}</span><b>${A[0]}</b><span class="ksc"><span class="${pop(0)}">${S[0]}</span> - <span class="${pop(1)}">${S[1]}</span></span><b>${A[1]}</b><span class="kck">${clk}${ad}</span></div><div class="kbot">${esc((T(h).stadium||'ESTADIO').toUpperCase())}</div></div>`;
+  case 'l1':return `<div class="sbx sbx-l1"><div class="klft"><span class="klg">${sbLogo()}</span>${clk}${ad}</div><div class="krows"><div class="krw"><span>${A[0]}</span><b class="${pop(0)}">${S[0]}</b></div><div class="krw"><span>${A[1]}</span><b class="${pop(1)}">${S[1]}</b></div></div></div>`;
+  case 'mx':return `<div class="sbx sbx-mx"><div class="ktop">${esc(mCompLbl().toUpperCase())}</div><div class="kmid"><span class="klg">${sbLogo()}</span><b>${A[0]}</b><span class="ksc"><span class="${pop(0)}">${S[0]}</span> - <span class="${pop(1)}">${S[1]}</span></span><b>${A[1]}</b><span class="kck">${clk}${ad}</span></div><div class="kbot">${esc((T(h).stadium||'ESTADIO').toUpperCase())}</div></div>`;
   case 'mls':return `<div class="sbx sbx-mls"><span class="kck">${clk}${ad}</span><i class="kbar" style="background:${K[0].c}"></i><b>${A[0]}</b><span class="ks${pop(0)}">${S[0]}</span><span class="kdv"></span><span class="ks${pop(1)}">${S[1]}</span><b>${A[1]}</b><i class="kbar" style="background:${K[1].c}"></i></div>`;
   case 'lp':return `<div class="sbx sbx-lp"><div class="krows"><div class="krw"><span>${A[0]}</span><b class="${pop(0)}">${S[0]}</b></div><div class="krw"><span>${A[1]}</span><b class="${pop(1)}">${S[1]}</b></div></div><div class="kck">${clk}${ad}</div></div>`;
   case 'ere':return `<div class="sbx sbx-ere"><b class="kt" style="--tc:${K[0].c};--tt:${K[0].txt}">${A[0]}</b><span class="ks${pop(0)}">${S[0]}</span><span class="ks${pop(1)}">${S[1]}</span><b class="kt kr" style="--tc:${K[1].c};--tt:${K[1].txt}">${A[1]}</b><span class="kck">${clk}${ad}</span></div>`;
@@ -7651,11 +7671,169 @@ function sbBoard(){const k=sbKey();const h=M.sides[0].id,a=M.sides[1].id;const A
 function tvScore(){const sc=i=>M.goals.filter(g=>g.side===i).map(g=>`${esc(g.n.split(' ').slice(-1)[0])} ${g.min}'`).join(' · ');
  return `<div class="sbwrap">${sbBoard()}</div><div class="tvcomp">${esc(mCompLbl())}${M.derby?' · Clásico':''}</div><div class="tvgoals"><span>${sc(0)}</span><span>${sc(1)}</span></div>`}
 
+/* ================= MOD PACKS =================
+   Un Mod Pack cambia el mundo del juego: nombres, colores, escudos/logos, fotos de jugadores,
+   ligas y copas, y puede crear o eliminar equipos y jugadores. Se guardan en este navegador
+   (IndexedDB), se comparten como archivo .wsmpack y también se leen de la carpeta "mods" del repositorio. */
+const MODS={ready:false,activeId:'',active:null,photos:{},compLogo:{},list:[],remote:[],draft:null,dirty:false};
+const MOD_REPO='itspegue-pixel/world-soccer-manager';
+function modDB(){return new Promise((res,rej)=>{try{const r=indexedDB.open('wsm_mods',1);r.onupgradeneeded=()=>{r.result.createObjectStore('packs',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function modAll(){try{const db=await modDB();return await new Promise(res=>{const q=db.transaction('packs').objectStore('packs').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])})}catch(e){return[]}}
+async function modGet(id){try{const db=await modDB();return await new Promise(res=>{const q=db.transaction('packs').objectStore('packs').get(id);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}}
+async function modPut(p){p.updated=Date.now();const db=await modDB();return new Promise((res,rej)=>{const tx=db.transaction('packs','readwrite');tx.objectStore('packs').put(p);tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error)})}
+async function modDel(id){const db=await modDB();return new Promise(res=>{const tx=db.transaction('packs','readwrite');tx.objectStore('packs').delete(id);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)})}
+function modNew(){return{v:1,id:'mp'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:'Mi Mod Pack',author:'',desc:'',teams:{},photos:{},comps:{},created:Date.now()}}
+function modStats(p){const T0=Object.values(p.teams||{});return{teams:T0.filter(x=>!x.nw&&!x.del).length,nw:T0.filter(x=>x.nw&&!x.del).length,del:T0.filter(x=>x.del).length,photos:Object.keys(p.photos||{}).length,comps:Object.keys(p.comps||{}).length}}
+/* ---------- aplicar al mundo ---------- */
+function modApply(p){if(!p)return;MODS.photos=Object.assign({},p.photos||{});MODS.compLogo={};
+ Object.entries(p.comps||{}).forEach(([k,c])=>{if(c.logo)MODS.compLogo[k]=c.logo;if(!c.n)return;const m=k.match(/^([A-Z]{3})_(\d)$/);if(m&&WD.countries[m[1]]){WD.countries[m[1]].dn[+m[2]]=c.n}else if(k.startsWith('cup:')){const[,cid,j]=k.split(':');if(DOM[cid]&&DOM[cid][+j])DOM[cid][+j][0]=c.n}else if(CONT[k])CONT[k].n=c.n});
+ Object.entries(p.teams||{}).forEach(([id,e])=>{if(e.nw)return;const t=WD.teams[id];if(!t)return;modTeamSet(t,e)});
+ Object.entries(p.teams||{}).forEach(([id,e])=>{if(!e.nw||e.del)return;const co=WD.countries[e.ctry];if(!co||!co.divs[e.div])return;const t={id,name:e.name||'Nuevo club',ctry:e.ctry,div:e.div,c1:e.c1||'#1c5a3a',c2:e.c2||'#ffffff',crest:e.crest||'',short:e.short||abbrev(e.name||'Nuevo'),cr:null,rating:e.rating||65,coach:e.coach||'',stars:e.stars||'',style:STYLE_KEYS[hash(id)%6],stadium:e.stadium||'',logo:e.logo||''};WD.teams[id]=t;WD.byName[t.name]=id;WD.list.push(t);co.divs[e.div].push(id)});
+ Object.entries(p.teams||{}).forEach(([id,e])=>{if(!e.del)return;const t=WD.teams[id];if(!t)return;const co=WD.countries[t.ctry];if(co&&co.divs[t.div])co.divs[t.div]=co.divs[t.div].filter(x=>x!==id);WD.list=WD.list.filter(x=>x.id!==id);t.del=1})}
+function modTeamSet(t,e){['c1','c2','crest','short','rating','stadium','stars','logo'].forEach(k=>{if(e[k]!=null)t[k]=e[k]});if(e.name!=null&&e.name!==t.name){delete WD.byName[t.name];t.name=e.name;WD.byName[e.name]=t.id}if(e.coach!=null)t.coach=e.coach;if(e.crest!=null)t.cr=null}
+/* ---------- arranque ---------- */
+async function modsInit(){let id='';try{id=localStorage.getItem('wsm_modpack')||''}catch(e){}MODS.activeId=id;
+ if(id){const p=await modGet(id);if(p){MODS.active=p;try{modApply(p)}catch(e){console.warn('mod',e)}}else{MODS.activeId='';try{localStorage.removeItem('wsm_modpack')}catch(e){}}}
+ MODS.ready=true;let after='';try{after=sessionStorage.getItem('wsm_after')||'';sessionStorage.removeItem('wsm_after')}catch(e){}
+ if(after==='modpick'){UI.view='modpick';MODS._li=0}else if(after==='mode'){WZ=newWizard();UI.view='mode';UI.cmode=null}else if(after==='modedit'){MODS.draft=MODS.active?JSON.parse(JSON.stringify(MODS.active)):null;if(MODS.draft){UI.view='modedit';UI.me=UI.me||{tab:'teams'}}}else if(after.startsWith('load:')){const sid=after.slice(5);if(SAVES[sid])A.load({id:sid})}
+ render()}
+function modSwitch(id,after){try{if(id)localStorage.setItem('wsm_modpack',id);else localStorage.removeItem('wsm_modpack');sessionStorage.setItem('wsm_after',after||'')}catch(e){}location.reload()}
+async function modRefresh(){MODS.list=await modAll();render();modFetchRemote()}
+async function modFetchRemote(){if(MODS._rf)return;MODS._rf=1;const out=[];
+ try{const r=await fetch('mods/index.json',{cache:'no-store'});if(r.ok){const L=await r.json();for(const f of (Array.isArray(L)?L:L.packs||[])){try{const x=await (await fetch('mods/'+(f.file||f),{cache:'no-store'})).json();if(x&&x.id)out.push(x)}catch(e){}}}}catch(e){}
+ if(!out.length&&/vercel\.app|github\.io/.test(location.hostname)){try{const r=await fetch('https://api.github.com/repos/'+MOD_REPO+'/contents/mods');if(r.ok){const L=await r.json();for(const f of L){if(!/\.(wsmpack|json)$/i.test(f.name)||f.name==='index.json')continue;try{const x=await (await fetch(f.download_url)).json();if(x&&x.id)out.push(x)}catch(e){}}}}catch(e){}}
+ MODS.remote=out;if(UI.view==='modpick')render()}
+/* ---------- imágenes ---------- */
+function modImg(file,max,type){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const w=Math.round(im.width*k),h=Math.round(im.height*k);const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.drawImage(im,0,0,w,h);res(cv.toDataURL(type||'image/png',.86))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+/* ---------- escudos y caras con imágenes del pack ---------- */
+function crestSvg(t,size=40){if(t&&t.logo)return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><image href="${t.logo}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/></svg>`;return crestSvgDraw(t,size)}
+function modPhoto(p){return p&&typeof p==='object'&&p.n&&MODS.photos[p.n]}
+function faceSvg(p,col,nobg,xp){const ph=modPhoto(p);if(ph)return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#1c2c4a"/><image href="${ph}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice"/></svg>`;return faceSvgDraw(p,col,nobg,xp)}
+/* ---------- utilidades de jugadores (lista "stars" de cada club) ---------- */
+function modStars(t){return (t.stars||'').split(';').map(s=>s.trim()).filter(Boolean).map(s=>{const[n,pos,o,nat,age]=s.split('/');return{n,pos:pos||'MC',o:+o||65,nat:nat||t.ctry,age:+age||25}})}
+function modStarsSet(t,L){t.stars=L.map(x=>[x.n,x.pos,x.o,x.nat,x.age].join('/')).join(';');modRec(t.id,{stars:t.stars})}
+function modRec(id,patch){const d=MODS.draft;if(!d)return;d.teams[id]=Object.assign(d.teams[id]||{},patch);MODS.dirty=true}
+/* ---------- vistas ---------- */
+function vModPick(){if(!MODS._li){MODS._li=1;setTimeout(modRefresh,0)}const act=MODS.activeId;
+ const card=(p,src)=>{const st=modStats(p);const on=act===p.id;return `<div class="mpc ${on?'on':''}"><div class="mpic">${p.icon?`<img src="${p.icon}" alt="">`:`<span>${esc((p.name||'M').slice(0,1).toUpperCase())}</span>`}</div><div class="grow"><b class="disp lg">${esc(p.name||'Mod Pack')}</b>${on?' <span class="pill gold">Activo</span>':''}${src==='remote'?' <span class="pill neu">En el servidor</span>':''}<div class="muted sm">${p.author?'Por '+esc(p.author)+' · ':''}${st.teams} clubes editados · ${st.nw} nuevos · ${st.del} eliminados · ${st.photos} fotos · ${st.comps} competiciones</div>${p.desc?`<div class="sm mt-s">${esc(p.desc)}</div>`:''}</div>
+  <div class="mpbtns">${on?'':`<button class="btn sm gold" data-a="mpUse" data-id="${p.id}" data-k="${src}">Usar</button>`}${src==='local'?`<button class="btn sm glass" data-a="mpEdit" data-id="${p.id}">Editar</button><button class="btn sm glass" data-a="mpExport" data-id="${p.id}">Exportar</button><button class="btn sm ghost" data-a="mpDel" data-id="${p.id}" aria-label="Borrar">✕</button>`:''}</div></div>`};
+ const locals=MODS.list.filter(x=>x&&x.id);const rem=MODS.remote.filter(r=>!locals.some(l=>l.id===r.id));
+ return `<div class="home wrap"><div class="banner photo" style="--img:var(--img-tunnel)"><div class="grow"><div class="eyebrow">NUEVA CARRERA · PASO 1</div><h1 class="ttl">Elegí tu Mod Pack</h1><p class="muted">Un Mod Pack cambia nombres, escudos, fotos, jugadores, equipos y ligas. Podés usar el predeterminado o los que hagan tus amigos.</p></div><button class="btn ghost" data-a="home">Volver</button></div>
+ <div class="mpc ${!act?'on':''}"><div class="mpic def"><span>W</span></div><div class="grow"><b class="disp lg">Mod Pack Predeterminado</b>${!act?' <span class="pill gold">Activo</span>':''}<div class="muted sm">El mundo original de World Soccer Manager.</div></div><div class="mpbtns">${act?`<button class="btn sm gold" data-a="mpUse" data-id="" data-k="def">Usar</button>`:''}</div></div>
+ ${locals.length?`<div class="sec-h"><h2>Tus Mod Packs</h2><span class="muted">Guardados en este navegador</span></div>${locals.map(p=>card(p,'local')).join('')}`:''}
+ ${rem.length?`<div class="sec-h"><h2>Mod Packs del servidor</h2><span class="muted">Subidos a la carpeta "mods" del juego</span></div>${rem.map(p=>card(p,'remote')).join('')}`:''}
+ <div class="mprow"><button class="btn lg glass" data-a="mpCreate">＋ Crear tu Mod Pack</button><label class="btn lg glass">Importar archivo .wsmpack<input type="file" id="mpfile" accept=".wsmpack,.json,application/json" hidden></label><span class="grow"></span><button class="btn lg gold" data-a="mpGo">Continuar con ${esc(MODS.active?MODS.active.name:'el Predeterminado')} →</button></div></div>`}
+function vModEdit(){const d=MODS.draft;if(!d)return `<div class="wrap"><div class="empty">No hay un Mod Pack abierto.</div></div>`;const me=UI.me=UI.me||{tab:'teams'};
+ const ctrys=COUNTRIES.map(c=>c[0]);const cid=me.c&&WD.countries[me.c]?me.c:'ESP';const co=WD.countries[cid];const dv=Math.min(me.d||0,co.dn.length-1);const ids=co.divs[dv]||[];
+ const tabs=[['teams','Equipos'],['players','Jugadores'],['comps','Ligas y copas'],['info','Datos del pack']];
+ let body='';
+ const pickers=`<div class="mpsel"><select data-mp="c">${ctrys.map(c=>`<option value="${c}" ${c===cid?'selected':''}>${esc(natName(c))}</option>`).join('')}</select><select data-mp="d">${co.dn.map((n,i)=>`<option value="${i}" ${i===dv?'selected':''}>${esc(n)} (${co.divs[i].length})</option>`).join('')}</select></div>`;
+ if(me.tab==='teams'){const sel=me.t&&WD.teams[me.t]&&!WD.teams[me.t].del?WD.teams[me.t]:null;
+  body=`${pickers}<div class="mpgrid"><div class="mplist">${ids.map(id=>{const t=T(id);return `<button class="mpi ${sel&&sel.id===id?'on':''}" data-a="mpT" data-id="${id}">${crestSvg(t,30)}<span class="grow"><b>${esc(t.name)}</b><small class="muted">${esc(t.short||'')} · Nivel ${t.rating}${d.teams[id]?' · editado':''}</small></span></button>`}).join('')}<button class="btn glass mt-s" data-a="mpAddT">＋ Añadir equipo a esta división</button></div>
+  <div class="mpform">${sel?`<div class="row">${crestSvg(sel,64)}<div class="grow"><b class="disp xl">${esc(sel.name)}</b><div class="muted sm">${esc(natName(sel.ctry))} · ${esc(co.dn[sel.div])}</div></div></div>
+   <label class="mpf">Nombre<input data-mf="name" value="${esc(sel.name)}" maxlength="40"></label>
+   <div class="g2"><label class="mpf">Abreviatura (3 letras)<input data-mf="short" value="${esc(sel.short||'')}" maxlength="4"></label><label class="mpf">Nivel (${sel.rating})<input type="range" min="40" max="95" data-mf="rating" value="${sel.rating}"></label></div>
+   <div class="g2"><label class="mpf">Color principal<input type="color" data-mf="c1" value="${sel.c1}"></label><label class="mpf">Color secundario<input type="color" data-mf="c2" value="${sel.c2}"></label></div>
+   <label class="mpf">Diseño de camiseta<select data-mf="crest">${[['','Liso'],['vstripes','Rayas verticales'],['hoops','Rayas horizontales'],['hband','Franja'],['halves','Mitades'],['diag','Banda diagonal'],['chevron','Chevron']].map(([k,n])=>`<option value="${k}" ${sel.crest===k?'selected':''}>${n}</option>`).join('')}</select></label>
+   <div class="g2"><label class="mpf">Estadio<input data-mf="stadium" value="${esc(sel.stadium||'')}" maxlength="40"></label><label class="mpf">Entrenador<input data-mf="coachN" value="${esc((sel.coach||'').split(',')[0]||'')}" maxlength="40"></label></div>
+   <div class="mpf">Escudo / logo<div class="row"><label class="btn sm glass">Subir imagen<input type="file" accept="image/*" data-mimg="logo" hidden></label>${sel.logo?`<button class="btn sm ghost" data-a="mpLogoX">Quitar logo</button>`:''}<span class="muted sm">PNG con fondo transparente se ve mejor.</span></div></div>
+   <div class="row mt"><button class="btn ghost" data-a="mpDelT">Eliminar equipo</button><button class="btn glass" data-a="mpTab" data-k="players">Ver jugadores →</button></div>`:'<div class="empty">Elegí un equipo de la lista para editarlo.</div>'}</div></div>`}
+ else if(me.tab==='players'){const tid=me.t&&WD.teams[me.t]&&ids.includes(me.t)?me.t:ids[0];const t=tid&&T(tid);const L=t?modStars(t):[];const pi=me.p!=null&&L[me.p]?me.p:null;const pl=pi!=null?L[pi]:null;
+  body=`${pickers}<div class="mpsel"><select data-mp="t">${ids.map(id=>`<option value="${id}" ${id===tid?'selected':''}>${esc(T(id).name)}</option>`).join('')}</select></div>
+  <p class="muted sm">Estos son los jugadores reales (fijos) del club. El resto del plantel lo completa el juego al crear la carrera. Podés editar, mover, eliminar o crear jugadores.</p>
+  <div class="mpgrid"><div class="mplist">${L.map((x,i)=>`<button class="mpi ${pi===i?'on':''}" data-a="mpP" data-k="${i}"><span class="mpface">${faceSvg({n:x.n,nat:x.nat,age:x.age},t)}</span><span class="grow"><b>${esc(x.n)}</b><small class="muted">${x.pos} · ${x.o} · ${x.age} años · ${esc(natName(x.nat))}</small></span></button>`).join('')||'<div class="muted sm">Este club no tiene jugadores fijos todavía.</div>'}<button class="btn glass mt-s" data-a="mpAddP">＋ Crear jugador en ${t?esc(t.name):'este club'}</button></div>
+  <div class="mpform">${pl?`<div class="row"><span class="mpface big">${faceSvg({n:pl.n,nat:pl.nat,age:pl.age},t)}</span><div class="grow"><b class="disp xl">${esc(pl.n)}</b><div class="muted sm">${esc(t.name)}</div></div></div>
+   <label class="mpf">Nombre<input data-pf="n" value="${esc(pl.n)}" maxlength="40"></label>
+   <div class="g2"><label class="mpf">Posición<select data-pf="pos">${POS_ORDER.map(p=>`<option ${pl.pos===p?'selected':''}>${p}</option>`).join('')}</select></label><label class="mpf">Media (${pl.o})<input type="range" min="40" max="99" data-pf="o" value="${pl.o}"></label></div>
+   <div class="g2"><label class="mpf">Edad<input type="number" min="15" max="45" data-pf="age" value="${pl.age}"></label><label class="mpf">Nacionalidad<select data-pf="nat">${NAT_SORTED.map(c=>`<option value="${c}" ${pl.nat===c?'selected':''}>${esc(natName(c))}</option>`).join('')}</select></label></div>
+   <label class="mpf">Mover a otro club<select data-pf="mv"><option value="">— Sigue en ${esc(t.name)} —</option>${WD.list.filter(x=>x.ctry===cid&&x.id!==tid).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></label>
+   <div class="mpf">Foto del jugador<div class="row"><label class="btn sm glass">Subir foto<input type="file" accept="image/*" data-mimg="photo" hidden></label>${MODS.photos[pl.n]?`<button class="btn sm ghost" data-a="mpPhotoX">Quitar foto</button>`:''}<span class="muted sm">Se usa en plantilla, mercado, perfil y redes.</span></div></div>
+   <div class="row mt"><button class="btn ghost" data-a="mpDelP">Eliminar jugador</button></div>`:'<div class="empty">Elegí un jugador o creá uno nuevo.</div>'}</div></div>`}
+ else if(me.tab==='comps'){const leagues=ctrys.flatMap(c=>WD.countries[c].dn.map((n,i)=>[c+'_'+i,n,natName(c)]));const conts=Object.keys(CONT).map(k=>[k,CONT[k].n,'Internacional']);const cups=Object.keys(DOM).flatMap(c=>DOM[c].map((x,j)=>['cup:'+c+':'+j,x[0],natName(c)]));
+  const q=stripAcc((me.q||'').toLowerCase());const rows=conts.concat(leagues,cups).filter(r=>!q||stripAcc((r[1]+' '+r[2]).toLowerCase()).includes(q)).slice(0,80);
+  body=`<input class="mpq" id="mpq" placeholder="Buscar liga o copa…" value="${esc(me.q||'')}"><div class="mpcomps">${rows.map(([k,n,c])=>`<div class="mpcomp"><span class="mplogo">${MODS.compLogo[k]?`<img src="${MODS.compLogo[k]}" alt="">`:sbBall()}</span><div class="grow"><input data-cn="${k}" value="${esc(n)}" maxlength="50"><small class="muted">${esc(c)}</small></div><label class="btn sm glass">Logo<input type="file" accept="image/*" data-clogo="${k}" hidden></label>${MODS.compLogo[k]?`<button class="btn sm ghost" data-a="mpCLogoX" data-id="${k}">✕</button>`:''}</div>`).join('')}</div>`}
+ else{body=`<div class="mpform wide"><label class="mpf">Nombre del Mod Pack<input data-pk="name" value="${esc(d.name)}" maxlength="40"></label><label class="mpf">Autor<input data-pk="author" value="${esc(d.author||'')}" maxlength="30"></label><label class="mpf">Descripción<textarea data-pk="desc" maxlength="240" rows="3">${esc(d.desc||'')}</textarea></label>
+  <div class="mpf">Imagen del pack<div class="row">${d.icon?`<img src="${d.icon}" alt="" style="width:56px;height:56px;border-radius:12px;object-fit:cover">`:''}<label class="btn sm glass">Subir imagen<input type="file" accept="image/*" data-mimg="icon" hidden></label></div></div>
+  <div class="notice mt">Para compartirlo: tocá <b>Exportar</b> y mandá el archivo .wsmpack a tus amigos. Ellos lo cargan en "Importar archivo". También podés subirlo a la carpeta <b>mods</b> de tu repositorio en GitHub y les aparece a todos.</div></div>`}
+ const st=modStats(d);
+ return `<div class="wrap mpw"><div class="mphead"><button class="btn ghost sm" data-a="mpExit">← Salir</button><div class="grow"><div class="eyebrow">CREAR TU MOD PACK</div><h1 class="disp">${esc(d.name)}</h1><div class="muted sm">${st.teams} clubes editados · ${st.nw} nuevos · ${st.del} eliminados · ${st.photos} fotos · ${st.comps} competiciones${MODS.dirty?' · <b style="color:var(--amber)">sin guardar</b>':''}</div></div><button class="btn glass" data-a="mpExportCur">Exportar</button><button class="btn gold" data-a="mpSave">Guardar</button></div>
+ <div class="tabs">${tabs.map(([k,n])=>`<button class="tab ${me.tab===k?'on':''}" data-a="mpTab" data-k="${k}">${n}</button>`).join('')}</div><div class="mpbody">${body}</div></div>`}
+/* ---------- acciones ---------- */
+function modDownload(p){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(p)],{type:'application/json'}));a.download=String(p.name||'modpack').replace(/[^\p{L}\p{N} _-]/gu,'').trim()+'.wsmpack';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+async function modImport(file){try{const x=JSON.parse(await file.text());if(!x||!x.teams)throw 0;if(!x.id)x.id=modNew().id;await modPut(x);toast('Mod Pack "'+(x.name||'sin nombre')+'" importado');modRefresh()}catch(e){toast('Ese archivo no es un Mod Pack válido')}}
+const MOD_ACTIONS={
+ mpUse(d){if(d.k==='remote'){const p=MODS.remote.find(x=>x.id===d.id);if(p){modPut(p).then(()=>modSwitch(p.id,'modpick'))}return'norender'}modSwitch(d.id||'','modpick');return'norender'},
+ mpGo(){WZ=newWizard();UI.view='mode';UI.cmode=null;window.scrollTo(0,0)},
+ mpCreate(){const p=modNew();modPut(p).then(()=>modSwitch(p.id,'modedit'));return'norender'},
+ mpEdit(d){if(MODS.activeId===d.id){MODS.draft=JSON.parse(JSON.stringify(MODS.active));UI.view='modedit';UI.me={tab:'teams'};return}modSwitch(d.id,'modedit');return'norender'},
+ mpDel(d){if(!askOK('¿Borrar este Mod Pack? No se puede deshacer.'))return'norender';modDel(d.id).then(()=>{if(MODS.activeId===d.id)modSwitch('','modpick');else modRefresh()});return'norender'},
+ mpExport(d){const p=MODS.list.find(x=>x.id===d.id);if(p)modDownload(p);return'norender'},
+ mpExportCur(){modDownload(MODS.draft);return'norender'},
+ mpSave(){const d=MODS.draft;d.photos=MODS.photos;modPut(d).then(()=>{MODS.active=JSON.parse(JSON.stringify(d));MODS.dirty=false;toast('Mod Pack guardado');render()});return'norender'},
+ mpExit(){if(MODS.dirty&&!askOK('Hay cambios sin guardar. ¿Salir igual?'))return'norender';modSwitch(MODS.activeId,'modpick');return'norender'},
+ mpTab(d){UI.me.tab=d.k;UI.me.p=null},
+ mpT(d){UI.me.t=d.id;UI.me.p=null},
+ mpP(d){UI.me.p=+d.k},
+ mpAddT(){const me=UI.me;const cid=me.c&&WD.countries[me.c]?me.c:'ESP';const dv=me.d||0;const id='mt'+Date.now().toString(36);const e={nw:1,ctry:cid,div:dv,name:'Nuevo Club '+(WD.countries[cid].divs[dv].length+1),short:'NUE',c1:'#1c5a3a',c2:'#ffffff',crest:'',rating:65,stadium:'',coach:'',stars:''};modRec(id,e);
+  const t={id,name:e.name,ctry:cid,div:dv,c1:e.c1,c2:e.c2,crest:'',short:'NUE',cr:null,rating:65,coach:'',stars:'',style:STYLE_KEYS[0],stadium:'',logo:''};WD.teams[id]=t;WD.byName[t.name]=id;WD.list.push(t);WD.countries[cid].divs[dv].push(id);me.t=id},
+ mpDelT(){const t=T(UI.me.t);if(!t||!askOK(`¿Eliminar ${t.name} del juego?`))return'norender';modRec(t.id,{del:1});const co=WD.countries[t.ctry];co.divs[t.div]=co.divs[t.div].filter(x=>x!==t.id);WD.list=WD.list.filter(x=>x.id!==t.id);t.del=1;UI.me.t=null},
+ mpLogoX(){const t=T(UI.me.t);if(!t)return;t.logo='';modRec(t.id,{logo:''})},
+ mpAddP(){const me=UI.me;const cid=me.c&&WD.countries[me.c]?me.c:'ESP';const ids=WD.countries[cid].divs[me.d||0];const tid=me.t&&ids.includes(me.t)?me.t:ids[0];const t=T(tid);if(!t)return;const L=modStars(t);L.push({n:'Nuevo Jugador '+(L.length+1),pos:'MC',o:70,nat:t.ctry,age:22});modStarsSet(t,L);me.t=tid;me.p=L.length-1},
+ mpDelP(){const me=UI.me;const t=T(me.t)||T(WD.countries[me.c||'ESP'].divs[me.d||0][0]);const L=modStars(t);if(me.p==null||!L[me.p])return;if(!askOK(`¿Eliminar a ${L[me.p].n}?`))return'norender';const nm=L[me.p].n;L.splice(me.p,1);modStarsSet(t,L);delete MODS.photos[nm];me.p=null},
+ mpPhotoX(){const me=UI.me;const t=T(me.t);const L=modStars(t);const pl=L[me.p];if(pl){delete MODS.photos[pl.n];MODS.dirty=true}},
+ mpCLogoX(d){delete MODS.compLogo[d.id];const c=MODS.draft.comps[d.id]=MODS.draft.comps[d.id]||{};c.logo='';MODS.dirty=true}};
+function modRR(){clearTimeout(window._mrr);window._mrr=setTimeout(render,0)}
+/* inputs del editor */
+document.addEventListener('change',async e=>{const el=e.target;if(!el||!el.dataset)return;const ds=el.dataset;
+ if(el.id==='mpfile'&&el.files&&el.files[0]){modImport(el.files[0]);return}
+ if(UI.view!=='modedit'||!MODS.draft)return;const me=UI.me;
+ if(ds.mp){if(ds.mp==='c'){me.c=el.value;me.d=0;me.t=null;me.p=null}else if(ds.mp==='d'){me.d=+el.value;me.t=null;me.p=null}else if(ds.mp==='t'){me.t=el.value;me.p=null}modRR();return}
+ if(ds.mf){const t=T(me.t);if(!t)return;let v=el.value;if(ds.mf==='rating')v=+v;if(ds.mf==='coachN'){const parts=(t.coach||'').split(',');parts[0]=v;t.coach=parts.join(',')||v;modRec(t.id,{coach:t.coach})}else{modTeamSet(t,{[ds.mf]:v});modRec(t.id,{[ds.mf]:v})}modRR();return}
+ if(ds.pf){const t=T(me.t);const L=modStars(t);const pl=L[me.p];if(!pl)return;let v=el.value;
+  if(ds.pf==='mv'){if(!v)return;const to=T(v);L.splice(me.p,1);modStarsSet(t,L);const L2=modStars(to);L2.push(pl);modStarsSet(to,L2);me.t=v;me.p=L2.length-1;modRR();return}
+  if(ds.pf==='n'){const old=pl.n;v=v.replace(/[\/;]/g,' ').trim()||old;if(MODS.photos[old]){MODS.photos[v]=MODS.photos[old];delete MODS.photos[old]}}
+  if(ds.pf==='o'||ds.pf==='age')v=+v;pl[ds.pf]=v;modStarsSet(t,L);modRR();return}
+ if(ds.pk){MODS.draft[ds.pk]=el.value;MODS.dirty=true;modRR();return}
+ if(ds.cn){const c=MODS.draft.comps[ds.cn]=MODS.draft.comps[ds.cn]||{};c.n=el.value;MODS.dirty=true;const m=ds.cn.match(/^([A-Z]{3})_(\d)$/);if(m)WD.countries[m[1]].dn[+m[2]]=el.value;else if(ds.cn.startsWith('cup:')){const[,cid,j]=ds.cn.split(':');DOM[cid][+j][0]=el.value}else if(CONT[ds.cn])CONT[ds.cn].n=el.value;return}
+ if(ds.clogo&&el.files&&el.files[0]){const url=await modImg(el.files[0],160,'image/png');const c=MODS.draft.comps[ds.clogo]=MODS.draft.comps[ds.clogo]||{};c.logo=url;MODS.compLogo[ds.clogo]=url;MODS.dirty=true;modRR();return}
+ if(ds.mimg&&el.files&&el.files[0]){const f=el.files[0];if(ds.mimg==='logo'){const t=T(me.t);if(!t)return;const url=await modImg(f,200,'image/png');t.logo=url;modRec(t.id,{logo:url})}
+  else if(ds.mimg==='photo'){const t=T(me.t);const pl=modStars(t)[me.p];if(!pl)return;MODS.photos[pl.n]=await modImg(f,240,'image/jpeg');MODS.dirty=true}
+  else if(ds.mimg==='icon'){MODS.draft.icon=await modImg(f,160,'image/png');MODS.dirty=true}modRR()}});
+document.addEventListener('input',e=>{const el=e.target;if(el&&el.id==='mpq'&&UI.me){UI.me.q=el.value;clearTimeout(window._mpq);window._mpq=setTimeout(()=>{const pos=el.selectionStart;render();const e2=$('#mpq');if(e2){e2.focus();try{e2.setSelectionRange(pos,pos)}catch(x){}}},250)}});
+
+/* ---- Online: transporte por servidor (MQTT sobre WebSocket seguro) ----
+   No depende de conexiones directas entre navegadores, así que funciona con datos móviles y
+   con módems de casa. Se conecta a varios servidores públicos a la vez y usa el primero que responda. */
+const OL_BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const OL_TOPIC='wsmdt/v2/';
+function olLoadPeer(){return new Promise((res,rej)=>{if(window.mqtt||window.__olLocal)return res();const urls=['https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js','https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js','https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js'];
+ const tryN=i=>{if(i>=urls.length)return rej(new Error('No se pudo cargar el módulo de conexión'));const sc=document.createElement('script');sc.src=urls[i];sc.onload=()=>window.mqtt?res():tryN(i+1);sc.onerror=()=>tryN(i+1);document.head.appendChild(sc)};tryN(0)})}
+function MqttPeer(id){const self=this;this.id=id||('g'+Math.random().toString(36).slice(2,11));this.h={};this.cs={};this.cl=[];this.opened=false;this.dead=false;
+ const emit=(e,x)=>self.h[e]&&self.h[e](x);this.on=(e,f)=>{self.h[e]=f;return self};
+ const brokers=window.__olBrokers||OL_BROKERS;const enc=new TextDecoder();let fails=0;
+ const pub=(bi,to,m)=>{const c=self.cl[bi];if(c&&c.connected){try{c.publish(OL_TOPIC+to,JSON.stringify(m),{qos:1})}catch(e){}}};
+ const mkConn=(peer,cid,bi)=>{const c={peer,cid,bi,open:false,h:{},last:Date.now(),on(e,f){c.h[e]=f;return c},send(d){pub(c.bi,peer,{k:'data',from:self.id,cid,d})},close(){pub(c.bi,peer,{k:'close',from:self.id,cid});c._close()},_close(){if(c.closed)return;c.closed=true;c.open=false;clearInterval(c.ti);delete self.cs[cid];c.h.close&&c.h.close()}};
+  c.ti=setInterval(()=>{if(c.closed)return;pub(c.bi,peer,{k:'ping',from:self.id,cid});if(c.open&&Date.now()-c.last>40000)c._close()},10000);self.cs[cid]=c;return c};
+ const onMsg=(bi,topic,buf)=>{let m;try{m=JSON.parse(typeof buf==='string'?buf:enc.decode(buf))}catch(e){return}if(!m||m.from===self.id)return;
+  if(m.k==='connect'){if(self.cs[m.cid])return;const c=mkConn(m.from,m.cid,bi);c.open=true;pub(bi,m.from,{k:'ack',from:self.id,cid:m.cid});emit('connection',c);setTimeout(()=>c.h.open&&c.h.open(),0);return}
+  const c=self.cs[m.cid];if(!c)return;c.last=Date.now();
+  if(m.k==='ack'){if(!c.open){c.open=true;c.bi=bi;c.h.open&&c.h.open()}}else if(m.k==='data'){c.h.data&&c.h.data(m.d)}else if(m.k==='close'){c._close()}};
+ brokers.forEach((url,bi)=>{let cl;try{cl=mqtt.connect(url,{clientId:'wsm_'+self.id+'_'+bi+'_'+Math.random().toString(36).slice(2,6),keepalive:30,reconnectPeriod:3000,connectTimeout:9000,clean:true})}catch(e){fails++;return}
+  self.cl[bi]=cl;cl.on('connect',()=>{cl.subscribe(OL_TOPIC+self.id,{qos:1},()=>{if(!self.opened&&!self.dead){self.opened=true;emit('open',self.id)}})});
+  cl.on('message',(t,b)=>onMsg(bi,t,b));cl.on('error',()=>{});
+  setTimeout(()=>{if(!cl.connected&&!self.opened&&++fails>=brokers.length)emit('error',{type:'network'})},10000)});
+ this.connect=(pid)=>{const cid='c'+Math.random().toString(36).slice(2,10);const c=mkConn(pid,cid,0);c.bi=-1;
+  self.cl.forEach((cl,bi)=>{if(cl&&cl.connected)cl.publish(OL_TOPIC+pid,JSON.stringify({k:'connect',from:self.id,cid}),{qos:1})});
+  const retry=setInterval(()=>{if(c.open||c.closed||self.dead){clearInterval(retry);return}self.cl.forEach((cl,bi)=>{if(cl&&cl.connected)cl.publish(OL_TOPIC+pid,JSON.stringify({k:'connect',from:self.id,cid}),{qos:1})})},2500);
+  const s0=c.send;c.send=(d)=>{if(c.bi<0)return;s0(d)};return c};
+ this.reconnect=()=>{};this.destroy=()=>{self.dead=true;Object.values(self.cs).forEach(c=>{try{c.close()}catch(e){}});self.cl.forEach(cl=>{try{cl&&cl.end(true)}catch(e){}})}}
+function olNewPeer(id){if(window.__olLocal)return new LocalPeer(id);return new MqttPeer(id)}
+
 /* ================= ACTIONS ================= */
 const A={
- newCareer(){WZ=newWizard();UI.view='mode';UI.cmode=null;window.scrollTo(0,0)},
+ newCareer(){UI.view='modpick';MODS._li=0;window.scrollTo(0,0)},
  home(){if(UI.view==='match')return;UI.view='home';UI.modal=null;persist()},
- load(d){const s=SAVES[d.id];if(!s)return;if(s.lv!==LIGAS_VER&&s.stage!=='none'){toast('Esta partida es de antes de la actualización de ligas 2026/27: los clubes cambiaron de lugar y no se puede continuar. Empezá una carrera nueva.');return}C=s;try{if(C.comps&&C.stage!=='none'){contTick();contRun&&C.comps.list.forEach(c=>{if(c.kind==='cont')contRun(c)})}}catch(e){console.warn(e)}clearFx();UI.modal=null;UI.sel=null;UI.chatP=null;UI.officeP=null;UI.compDiv=null;UI.post=null;
+ load(d){const s=SAVES[d.id];if(!s)return;const need=s.mod&&s.mod.id||'';if(need!==(MODS.activeId||'')){modGet(need).then(p=>{if(need&&!p){toast('Esta carrera usa el Mod Pack "'+s.mod.name+'", que no está en este navegador. Importalo primero.');return}modSwitch(need,'load:'+d.id)});return'norender'}if(s.lv!==LIGAS_VER&&s.stage!=='none'){toast('Esta partida es de antes de la actualización de ligas 2026/27: los clubes cambiaron de lugar y no se puede continuar. Empezá una carrera nueva.');return}C=s;try{if(C.comps&&C.stage!=='none'){contTick();contRun&&C.comps.list.forEach(c=>{if(c.kind==='cont')contRun(c)})}}catch(e){console.warn(e)}clearFx();UI.modal=null;UI.sel=null;UI.chatP=null;UI.officeP=null;UI.compDiv=null;UI.post=null;
   if(C.stage==='none'){UI.view='start'}else{try{u19Load()}catch(e){console.warn(e)}try{calMigrate()}catch(e){console.warn(e)}try{if(!C.faInit){initFreeAgents();C.faInit=1}}catch(e){console.warn(e)}if(!C.comps){try{compsInit(true)}catch(e){console.warn(e)}}C.tactics.forEach(t=>ensureLineup(t,C.clubId));UI.view='game';UI.tab='inicio';UI._en=true}window.scrollTo(0,0)},
  askDel(d){UI.confirmDel=d.id},cancelDel(){UI.confirmDel=null},
  delSave(d){delete SAVES[d.id];if(C&&C.id===d.id)C=null;persistAll();UI.confirmDel=null},
@@ -7788,7 +7966,7 @@ function handleInbox(id,k){
 }
 
 /* ================= EVENTS ================= */
-Object.assign(A,STAFF_ACTIONS,GALA_ACTIONS,MK2_ACTIONS,CAL_ACTIONS,TV_ACTIONS,SOC2_ACTIONS,OL_ACTIONS,MODE_ACTIONS);
+Object.assign(A,STAFF_ACTIONS,GALA_ACTIONS,MK2_ACTIONS,CAL_ACTIONS,TV_ACTIONS,SOC2_ACTIONS,OL_ACTIONS,MODE_ACTIONS,MOD_ACTIONS);
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.navb,.tab,.opt,.chip,.natopt,.rr,.club,.answers button');if(!b||b.disabled)return;const r=b.getBoundingClientRect();const sp=document.createElement('span');sp.className='rp';const z=Math.max(r.width,r.height)*2;sp.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),600)},{passive:true});
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-a]');if(!el||el.disabled)return;
@@ -7861,7 +8039,12 @@ A.safeGame=()=>{UI.modal=null;if(C&&C.stage!=='none'){UI.view='game';UI.tab='ini
 A.safeHome=()=>{UI.modal=null;UI.view='home'};
 render=function(){try{_render0()}catch(e){if(!render._fail&&UI.view==='game'&&UI.tab!=='inicio'){render._fail=1;UI.modal=null;UI.tab='inicio';try{_render0();render._fail=0;return}catch(e2){e=e2}}render._fail=0;safeScreen(e);return}if(UI.view==='home'&&!_hero)_hero=requestAnimationFrame(heroLoop);if(UI.view==='game'&&UI.tab==='chat'){const b=$('#cbody');if(b)b.scrollTop=b.scrollHeight}};
 try{render()}catch(e){safeScreen(e)}
+try{modsInit()}catch(e){console.warn(e)}
 
+
+const ASK={ok:0,el:null};
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-a]');if(x&&!x.closest('.cfm'))ASK.el=x},true);
+function askOK(msg){if(ASK.ok){ASK.ok=0;return true}const el=ASK.el;document.querySelectorAll('.cfm').forEach(x=>x.remove());const d=document.createElement('div');d.className='cfm';d.innerHTML='<div class="cfmb"><p></p><div class="cfmr"><button class="btn ghost" data-x="no">Cancelar</button><button class="btn gold" data-x="yes">Sí, continuar</button></div></div>';d.querySelector('p').textContent=msg;d.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x&&e.target!==d)return;e.stopPropagation();d.remove();if(x&&x.dataset.x==='yes'&&el&&el.isConnected){ASK.ok=1;el.click();ASK.ok=0}});document.body.appendChild(d);return false}
 </script>
 
 </body></html>
